@@ -1,0 +1,5 @@
+market_tg_code,market_name,tg_label,urban_rural_scope,universe_000s
+HSM_UR_2PLUS,HSM (Urban + Rural),2+ Years All,Combined,685000
+HSM_URBAN_15ABC,HSM Urban,15+ NCCS ABC,Urban,245000
+HSM_RURAL_2PLUS,HSM Rural,2+ Years All,Rural,440000
+ALL_INDIA_2PLUS,All India,2+ Years All,National,910000

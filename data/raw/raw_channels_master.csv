@@ -1,0 +1,11 @@
+channel_code,channel_name,broadcaster_code,language,distribution_type,primary_genre,base_10sec_rate_inr
+STAR_PLUS,Star Plus,JIOSTAR,Hindi,Pay,Hindi GEC,145000
+COLORS,  Colors ,JIOSTAR,Hindi,Pay,Hindi GEC,118000
+SONY_SAB,Sony SAB,SONY,Hindi,Pay,Comedy & Sitcom,102000
+SONY_SET,Sony SET,SONY,Hindi,Pay,Reality & Crime,112000
+ZEE_TV,  Zee TV ,ZEE,Hindi,Pay,Hindi GEC,96000
+DANGAL_TV,Dangal TV,DANGAL,Hindi,fta,Hindi GEC,48000
+SUN_TV,Sun TV,SUNTV,Tamil,Pay,Regional GEC,128000
+STAR_SPORTS_1H,Star Sports 1 Hindi,JIOSTAR,Hindi,Pay,Sports,310000
+ZEE_ANMOL,Zee Anmol,ZEE,Hindi,FTA,Hindi GEC,34000
+DD_NATIONAL,DD National,PRASAR,Hindi,FTA,Classics & Public,28000

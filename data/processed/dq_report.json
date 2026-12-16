@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-16T03:30:56+00:00",
+  "overall_status": "PASS",
+  "score_pct": 100.0,
+  "passed_checks": 14,
+  "total_checks": 14,
+  "remediation_summary": {
+    "duplicates_removed": 10,
+    "missing_tsv_imputed": 15,
+    "anomalies_quarantined": 3
+  },
+  "layer_counts": {
+    "bronze_weekly_ratings": 4565,
+    "silver_weekly_ratings": 4552,
+    "silver_quarantine_ratings": 3,
+    "fact_weekly_viewership": 4552,
+    "dim_show": 24,
+    "dim_channel": 10,
+    "dim_broadcaster": 6,
+    "dim_date": 52,
+    "dim_market_tg": 4
+  },
+  "quarantined_records": [
+    {
+      "barc_week": "2026-W20",
+      "show_code": "SH_ANUPAMAA",
+      "trp_rating": "-0.85",
+      "quarantine_reason": "TRP_OUT_OF_RANGE"
+    },
+    {
+      "barc_week": "2026-W21",
+      "show_code": "SH_TMKOC",
+      "trp_rating": "99.4",
+      "quarantine_reason": "TRP_OUT_OF_RANGE"
+    },
+    {
+      "barc_week": "2026-W22",
+      "show_code": "SH_UNKNOWN_X",
+      "trp_rating": "1.5",
+      "quarantine_reason": "UNKNOWN_SHOW_FK"
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "DQ-01",
+      "category": "Completeness",
+      "layer": "Gold",
+      "description": "dim_show populated with all active/seasonal shows",
+      "status": "PASS",
+      "observed_value": 24,
+      "detail": "Observed count: 24 (min expected: 20)"
+    },
+    {
+      "check_id": "DQ-02",
+      "category": "Completeness",
+      "layer": "Gold",
+      "description": "dim_date spans full 52-week broadcast calendar",
+      "status": "PASS",
+      "observed_value": 52,
+      "detail": "Observed count: 52 (min expected: 52)"
+    },
+    {
+      "check_id": "DQ-03",
+      "category": "Completeness",
+      "layer": "Gold",
+      "description": "Zero NULLs in critical Gold fact measures (TRP, AMA, Reach, TSV)",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-04",
+      "category": "Uniqueness",
+      "layer": "Gold",
+      "description": "Composite grain (week_key, show_key, market_tg_key) is strictly unique",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-05",
+      "category": "Referential Integrity",
+      "layer": "Gold",
+      "description": "Zero orphan show_key references in fact_weekly_viewership",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-06",
+      "category": "Referential Integrity",
+      "layer": "Gold",
+      "description": "Zero orphan channel_key or market_tg_key references",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-07",
+      "category": "Validity & Bounds",
+      "layer": "Gold",
+      "description": "TRP ratings within realistic BARC bounds (0 < TRP <= 15.0)",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-08",
+      "category": "Validity & Bounds",
+      "layer": "Gold",
+      "description": "Channel share percentages within [0, 100] and positive TSV",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-09",
+      "category": "Standardization",
+      "layer": "Silver",
+      "description": "All channel & show names trimmed of leading/trailing whitespace",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-10",
+      "category": "Standardization",
+      "layer": "Silver",
+      "description": "Channel distribution_type standardized strictly to ('Pay', 'FTA')",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-11",
+      "category": "Imputation",
+      "layer": "Silver",
+      "description": "Missing raw TSV values imputed cleanly in Silver",
+      "status": "PASS",
+      "observed_value": 15,
+      "detail": "Observed count: 15 (min expected: 1)"
+    },
+    {
+      "check_id": "DQ-12",
+      "category": "Quarantine",
+      "layer": "Silver",
+      "description": "Corrupted/orphan raw rows isolated in silver_quarantine_ratings",
+      "status": "PASS",
+      "observed_value": 3,
+      "detail": "Observed count: 3 (min expected: 1)"
+    },
+    {
+      "check_id": "DQ-13",
+      "category": "Reconciliation",
+      "layer": "Silver -> Gold",
+      "description": "Silver cleansed row count reconciles 1:1 with Gold fact row count",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    },
+    {
+      "check_id": "DQ-14",
+      "category": "Analytical Marts",
+      "layer": "Gold",
+      "description": "All 6 analytical marts return populated results",
+      "status": "PASS",
+      "observed_value": 0,
+      "detail": "0 violations found"
+    }
+  ]
+}

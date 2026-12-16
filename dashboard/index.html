@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian TV TRP Analytics · Broadcast Viewership Warehouse</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Global Filter Bar -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="14" rx="2.5"></rect>
+            <path d="M8 2l4 4 4-4"></path>
+            <path d="M7 15v-3M12 15V9M17 15v-5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Indian Television Viewership Analytics</h1>
+            <span class="badge badge-accent">BARC-Style TRP DW</span>
+            <span class="badge badge-subtle" id="data-mode-badge">Live SQLite API</span>
+          </div>
+          <p class="brand-subtitle">52-Week Medallion Data Warehouse · Simulated Industry Benchmark (W51 2025 – W50 2026)</p>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="control-group">
+          <label for="filter-market">Market / TG</label>
+          <select id="filter-market"></select>
+        </div>
+
+        <div class="control-group week-control">
+          <label for="filter-week">Broadcast Week</label>
+          <div class="week-stepper">
+            <button id="btn-prev-week" class="icon-btn" title="Previous week" aria-label="Previous week">◀</button>
+            <select id="filter-week"></select>
+            <button id="btn-next-week" class="icon-btn" title="Next week" aria-label="Next week">▶</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="filter-genre">Genre</label>
+          <select id="filter-genre">
+            <option value="ALL">All Genres</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="filter-channel">Channel</label>
+          <select id="filter-channel">
+            <option value="ALL">All Channels</option>
+          </select>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-export-csv" class="btn btn-secondary" title="Export current leaderboard to CSV">
+            ↓ CSV
+          </button>
+          <button id="btn-theme-toggle" class="btn btn-secondary" title="Toggle Dark/Light Theme">
+            ☀ Light
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs + Week Context Banner -->
+    <nav class="nav-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          Executive Overview
+        </button>
+        <button class="tab-btn" data-tab="deepdive" role="tab" aria-selected="false">
+          Show Deep-Dive & Compare
+        </button>
+        <button class="tab-btn" data-tab="primetime" role="tab" aria-selected="false">
+          Prime-Time War Room
+        </button>
+        <button class="tab-btn" data-tab="demographics" role="tab" aria-selected="false">
+          Market & Demographics
+        </button>
+        <button class="tab-btn" data-tab="governance" role="tab" aria-selected="false">
+          Data Model, DQ & SQL
+        </button>
+      </div>
+      <div class="week-context-pills" id="week-context-pills"></div>
+    </nav>
+
+    <!-- Main View Panels -->
+    <main class="main-content">
+      <!-- TAB 1: EXECUTIVE OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="grid-2-asym">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Top Most-Watched Shows Leaderboard</h2>
+                <p class="card-sub">Ranked by TRP (TVR %) & AMA ('000s). Click any show to inspect its 52-week curve.</p>
+              </div>
+              <span class="pill" id="leaderboard-count-pill">0 shows</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Show & Time Slot</th>
+                    <th>Channel</th>
+                    <th>Genre</th>
+                    <th class="num">TRP %</th>
+                    <th class="num">4W Avg</th>
+                    <th class="num">WoW Δ</th>
+                    <th class="num">AMA ('000s)</th>
+                    <th class="num">TSV (m)</th>
+                    <th>12W Trend</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="stack-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Channel GRP Share</h2>
+                  <p class="card-sub">Share of tracked market GRPs in selected week</p>
+                </div>
+                <span class="pill" id="hhi-pill">HHI: —</span>
+              </div>
+              <div id="channel-donut-chart" class="chart-box"></div>
+              <div id="channel-share-legend" class="legend-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Genre & Pay/FTA Mix</h2>
+                  <p class="card-sub">Total GRP contribution by genre and distribution</p>
+                </div>
+              </div>
+              <div id="genre-bars-chart" class="chart-box"></div>
+              <div id="pay-fta-strip" class="split-strip"></div>
+            </article>
+          </div>
+        </div>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>52-Week TRP Trajectory — Top 5 Shows</h2>
+              <p class="card-sub">Hover anywhere to compare weekly ratings. Shaded zones indicate IPL Season (W13–W21) & Festive weeks.</p>
+            </div>
+            <div class="legend-inline" id="trend-legend"></div>
+          </div>
+          <div id="overview-trend-chart" class="chart-box tall"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: SHOW DEEP-DIVE & COMPARE -->
+      <section id="tab-deepdive" class="tab-panel">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Multi-Show Comparison Builder</h2>
+              <p class="card-sub">Select up to 4 shows to benchmark 52-week ratings, rolling trends, and rank consistency.</p>
+            </div>
+            <div class="segmented" id="compare-metric-toggle">
+              <button class="seg-btn active" data-metric="trp_rating">TRP %</button>
+              <button class="seg-btn" data-metric="trp_4w_ma">4W Moving Avg</button>
+              <button class="seg-btn" data-metric="ama_000s">AMA ('000s)</button>
+              <button class="seg-btn" data-metric="trp_rank_overall">Overall Rank</button>
+            </div>
+          </div>
+          <div id="show-picker-pills" class="picker-pills"></div>
+          <div id="compare-summary-cards" class="compare-cards mt-12"></div>
+          <div id="compare-trend-chart" class="chart-box tall mt-16"></div>
+        </article>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>52-Week Catalog Performance Scoreboard</h2>
+              <p class="card-sub">Full-year aggregated show KPIs from <code>mart_show_52w_summary</code> (click column headers to sort)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table sortable" id="summary-table">
+              <thead>
+                <tr>
+                  <th data-sort="show_name">Show</th>
+                  <th data-sort="channel_name">Channel</th>
+                  <th data-sort="genre">Genre</th>
+                  <th data-sort="air_time_slot">Slot</th>
+                  <th class="num" data-sort="weeks_aired">Wks</th>
+                  <th class="num" data-sort="avg_trp">Avg TRP</th>
+                  <th class="num" data-sort="peak_trp">Peak TRP</th>
+                  <th class="num" data-sort="avg_ama_000s">Avg AMA ('000)</th>
+                  <th class="num" data-sort="avg_tsv_mins">Avg TSV</th>
+                  <th class="num" data-sort="consistency_score">Consistency</th>
+                  <th class="num" data-sort="best_rank">Best Rank</th>
+                  <th class="num" data-sort="total_ad_revenue_cr">Est. Ad Rev (₹Cr)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: PRIME-TIME WAR ROOM -->
+      <section id="tab-primetime" class="tab-panel">
+        <div class="kpi-grid-4" id="slot-band-cards"></div>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>Prime-Time Battleground: Time Slot × Channel Heatmap</h2>
+              <p class="card-sub">Average 52-week TRP across 19:30–22:30 slots. Darker cyan/amber highlights slot winners.</p>
+            </div>
+          </div>
+          <div id="timeslot-heatmap" class="heatmap-wrap"></div>
+        </article>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>Channel GRP Share Evolution (52 Weeks)</h2>
+              <p class="card-sub">Tracks competitive share shifts across Star Plus, Colors, Sony SAB, Zee TV, Dangal TV & Star Sports 1 Hindi</p>
+            </div>
+            <div class="legend-inline" id="channel-evolution-legend"></div>
+          </div>
+          <div id="channel-evolution-chart" class="chart-box tall"></div>
+        </article>
+      </section>
+
+      <!-- TAB 4: MARKET & DEMOGRAPHICS -->
+      <section id="tab-demographics" class="tab-panel">
+        <div class="grid-2-equal">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Urban vs. Rural Audience Skew Matrix</h2>
+                <p class="card-sub">X: HSM Rural 2+ TRP · Y: HSM Urban 15+ NCCS ABC TRP · Bubble Size: All India AMA</p>
+              </div>
+            </div>
+            <div id="urban-rural-scatter" class="chart-box tall"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Market & TG Universe Benchmarks</h2>
+                <p class="card-sub">Audience scale, average TRP, and viewing depth (TSV) across BARC target groups</p>
+              </div>
+            </div>
+            <div id="market-universe-bars" class="chart-box"></div>
+            <div class="table-wrap mt-12">
+              <table class="data-table" id="broadcaster-roi-table">
+                <thead>
+                  <tr>
+                    <th>Broadcaster</th>
+                    <th class="num">Channels</th>
+                    <th class="num">Shows</th>
+                    <th class="num">Avg TRP</th>
+                    <th class="num">Avg 10s Rate</th>
+                    <th class="num">Efficiency Idx</th>
+                    <th class="num">Annual Ad Rev (₹Cr)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>Show Market Skew Index Breakdown</h2>
+              <p class="card-sub"><code>Urban Skew Index = HSM Urban TRP / HSM Rural TRP</code> (&gt; 1.15 Urban-skewing · &lt; 0.85 Rural/FTA-skewing)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="skew-table">
+              <thead>
+                <tr>
+                  <th>Show</th>
+                  <th>Channel</th>
+                  <th>Dist.</th>
+                  <th>Genre</th>
+                  <th class="num">HSM U+R</th>
+                  <th class="num">HSM Urban 15+</th>
+                  <th class="num">HSM Rural 2+</th>
+                  <th class="num">All India 2+</th>
+                  <th class="num">Urban Skew</th>
+                  <th>Audience Profile</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: DATA MODEL, LINEAGE, DQ & SQL PLAYGROUND -->
+      <section id="tab-governance" class="tab-panel">
+        <!-- Lineage Banner -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Medallion Data Warehouse Lineage (Bronze → Silver → Gold)</h2>
+              <p class="card-sub">Live row-level reconciliation & automated anomaly remediation from <code>tv_dw.db</code></p>
+            </div>
+            <span class="pill pill-pass" id="dq-overall-pill">DQ: PASS</span>
+          </div>
+          <div class="lineage-flow" id="lineage-flow"></div>
+        </article>
+
+        <div class="grid-2-equal mt-16">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Automated Data Quality Scorecard</h2>
+                <p class="card-sub">14 declarative assertions covering completeness, grain uniqueness, FK integrity & bounds</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="dq-checks-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Layer</th>
+                    <th>Check Description</th>
+                    <th>Result</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Star Schema Catalog & Quarantined Rows</h2>
+                <p class="card-sub">Inspect Bronze, Silver & Gold tables or review rows isolated during ingestion</p>
+              </div>
+            </div>
+            <div id="schema-catalog-list" class="catalog-grid"></div>
+            <div id="schema-columns-preview" class="schema-preview mt-12"></div>
+            <h3 class="sub-heading mt-16">Silver Quarantine Log (Rejected Raw Records)</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="quarantine-table">
+                <thead>
+                  <tr>
+                    <th>Week</th>
+                    <th>Show Code</th>
+                    <th class="num">Raw TRP</th>
+                    <th>Quarantine Reason</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>Interactive Read-Only SQL Warehouse Playground</h2>
+              <p class="card-sub">Query <code>dim_*</code>, <code>fact_weekly_viewership</code>, and <code>mart_*</code> views directly against SQLite</p>
+            </div>
+            <div class="preset-btns" id="sql-preset-btns"></div>
+          </div>
+          <div class="sql-editor-wrap">
+            <textarea id="sql-input" rows="5" spellcheck="false"></textarea>
+            <div class="sql-actions">
+              <button id="btn-run-sql" class="btn btn-primary">▶ Run SELECT Query</button>
+              <span id="sql-status" class="sql-status">Ready</span>
+            </div>
+          </div>
+          <div class="table-wrap mt-12" id="sql-result-wrap"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Chart Tooltip -->
+    <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+  </div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

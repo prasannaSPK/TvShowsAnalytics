@@ -1,0 +1,25 @@
+show_code,show_name,channel_code,genre,sub_genre,air_time_slot,slot_band,production_house,launch_year,is_weekend_only,status,duration_mins
+SH_ANUPAMAA, Anupamaa  ,STAR_PLUS,Drama,Family Drama,22:00,Late Prime,Director's Kut Productions,2020,0,Running,30
+SH_YRKKH,Yeh Rishta Kya Kehlata Hai,STAR_PLUS,Drama,Family Drama,21:30,Prime Time,Director's Kut Productions,2009,0,Running,30
+SH_UDNE,Udne Ki Aasha,STAR_PLUS,Drama,Social Drama,21:00,Prime Time,Rolling Tales Production,2024,0,Running,30
+SH_GHKPM,Ghum Hai Kisikey Pyaar Meiin,STAR_PLUS,Drama,Romance Drama,20:00,Prime Time,Cockcrow & Shaika,2020,0,Running,30
+SH_JHANAK,Jhanak,STAR_PLUS,Drama,Melodrama,22:30,Late Prime,Magic Moments Motion,2023,0,Running,30
+SH_ADV_ANJALI,Advocate Anjali Awasthi,STAR_PLUS,Drama,Legal Drama,20:30,Prime Time,Blues Production,2024,0,Running,30
+SH_TMKOC, Taarak Mehta Ka Ooltah Chashmah  ,SONY_SAB,Comedy,Family Sitcom,20:30,Prime Time,Neela Film Productions,2008,0,Running,30
+SH_WAGLE,Wagle Ki Duniya,SONY_SAB,Comedy,Slice of Life,21:00,Prime Time,Hats Off Productions,2021,0,Running,30
+SH_MANGAL,Mangal Lakshmi,COLORS,Drama,Family Drama,21:00,Prime Time,Panorama Entertainment,2024,0,Running,30
+SH_PARINEETII,Parineetii,COLORS,Drama,Romance Drama,19:30,Early Prime,Balaji Telefilms,2022,0,Running,30
+SH_SHIV_SHAKTI,Shiv Shakti - Tap Tyaag Tandav,COLORS,Mythological,Epic Mythology,20:00,Prime Time,Swastik Productions,2023,0,Running,30
+SH_LAUGHTER_CHEFS,Laughter Chefs Unlimited,COLORS,Reality,Celebrity Comedy,21:30,Weekend Prime,Optimystix Entertainment,2024,1,Seasonal,75
+SH_BIGG_BOSS,Bigg Boss Weekend Ka Vaar,COLORS,Reality,Unscripted Reality,21:30,Weekend Prime,Endemol Shine India,2006,1,Seasonal,90
+SH_KBC,Kaun Banega Crorepati,SONY_SET,Reality,Quiz Game Show,21:00,Prime Time,Studio Next,2000,0,Seasonal,60
+SH_INDIAN_IDOL,Indian Idol,SONY_SET,Reality,Music Talent,20:00,Weekend Prime,Fremantle India,2004,1,Seasonal,75
+SH_CID,CID (New Season),SONY_SET,Crime & Thriller,Procedural Crime,22:00,Weekend Prime,Fireworks Productions,2024,1,Running,60
+SH_BHAGYA,Bhagya Lakshmi,ZEE_TV,Drama,Family Drama,20:30,Prime Time,Balaji Telefilms,2021,0,Running,30
+SH_KUNDALI,Kundali Bhagya,ZEE_TV,Drama,Family Drama,21:30,Prime Time,Balaji Telefilms,2017,0,Running,30
+SH_VASUDHA,Vasudha,ZEE_TV,Drama,Social Drama,22:00,Late Prime,Arvind Babbal Productions,2024,0,Running,30
+SH_MANN_ATI,Mann Atisundar,DANGAL_TV,Drama,Social Drama,20:30,Prime Time,Panorama Entertainment,2023,0,Running,30
+SH_NATH,Nath - Krishna Aur Gauri Ki Kahani,DANGAL_TV,Drama,Rural Drama,20:00,Prime Time,Shakuntalam Telefilms,2021,0,Running,30
+SH_KAYAL,Kayal,SUN_TV,Regional GEC,Tamil Family Drama,19:30,Early Prime,Vision Time India,2021,0,Running,30
+SH_SINGAPENNE,Singapenne,SUN_TV,Regional GEC,Tamil Social Drama,20:00,Prime Time,Global Villagers,2023,0,Running,30
+SH_IPL_LIVE,TATA IPL Live (Hindi),STAR_SPORTS_1H,Sports,Live Cricket,19:30,Early Prime,JioStar Sports,2008,0,Event,180
