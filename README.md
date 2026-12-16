@@ -1,3 +1,13 @@
+
+
+
+<img width="1680" height="1050" alt="Screenshot 2026-12-15 at 11 03 20 PM" src="https://github.com/user-attachments/assets/fe51ef2a-0f58-42a0-8b7a-d8ab9382fb77" />
+
+
+<img width="1680" height="1050" alt="Screenshot 2026-12-15 at 11 03 28 PM" src="https://github.com/user-attachments/assets/775e7b37-97d8-45c7-b311-65643cff0974" />
+
+
+
 # 📺 Indian Television Viewership & TRP Analytics Platform
 
 An end-to-end **Data Engineering & Business Intelligence** project analyzing the top most-watched shows on Indian Television — complete with a **Medallion Architecture (Bronze → Silver → Gold)** SQLite data warehouse, **Kimball Star Schema** data model, automated **Data Quality (DQ)** validation framework, **REST API + Live SQL Playground**, and an interactive **Broadcast Analytics Dashboard**.
